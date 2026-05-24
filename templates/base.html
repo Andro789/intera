@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Интера — Туристическое агентство{% endblock %}</title>
+  <meta name="description" content="Туристическое агентство ООО «Интера» в Ростове-на-Дону. Горящие туры, индивидуальные путешествия, визовая поддержка.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">Интера</span>
+        <span class="logo-tagline">Туристическое агентство</span>
+      </div>
+    </a>
+
+    <nav class="nav">
+      <a href="/">Главная</a>
+      <a href="/tours">Каталог</a>
+      <a href="/about">О нас</a>
+      <a href="/contacts">Контакты</a>
+      {% if current_user %}
+        <a href="/profile" class="nav-user">
+          <span class="nav-avatar">{{ current_user['name'][0].upper() }}</span>
+          {{ current_user['name'].split()[0] }}
+        </a>
+        <a href="/logout" class="btn-nav btn-nav--outline">Выйти</a>
+      {% else %}
+        <a href="/login">Войти</a>
+        <a href="/register" class="btn-nav">Регистрация</a>
+      {% endif %}
+    </nav>
+
+    <button class="hamburger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="logo">
+        <div class="logo-text">
+          <span class="logo-name">Интера</span>
+          <span class="logo-tagline">Туристическое агентство</span>
+        </div>
+      </a>
+      <p class="footer-desc">ООО «Интера» — надёжный партнёр в мире путешествий. Работаем с 2008 года, помогаем воплощать мечты о лучших уголках планеты.</p>
+      <div class="footer-contacts">
+        <div class="footer-contact-item">📍 г. Ростов-на-Дону, ул. Большая Садовая, 100</div>
+        <div class="footer-contact-item">📞 <a href="tel:+78632123456">+7 (863) 212-34-56</a></div>
+        <div class="footer-contact-item">✉️ <a href="mailto:info@intera-travel.ru">info@intera-travel.ru</a></div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Направления</h4>
+      <ul>
+        <li><a href="/tours?category=beach">Пляжный отдых</a></li>
+        <li><a href="/tours?category=excursion">Экскурсионные туры</a></li>
+        <li><a href="/tours?category=mountain">Горные курорты</a></li>
+        <li><a href="/tours?category=city">Города мира</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Компания</h4>
+      <ul>
+        <li><a href="/about">О нас</a></li>
+        <li><a href="/contacts">Контакты</a></li>
+        <li><a href="/tours">Все туры</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Режим работы</h4>
+      <table class="hours-table">
+        <tr><td>Пн–Пт</td><td>9:00–19:00</td></tr>
+        <tr><td>Суббота</td><td>10:00–17:00</td></tr>
+        <tr><td>Воскресенье</td><td>Выходной</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ООО «Интера». Все права защищены.</span>
+    <span>Реестр туроператоров РФ</span>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

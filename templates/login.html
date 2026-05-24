@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Вход — Интера{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Главная</a> / Вход</div>
+    <h1>Войти в аккаунт</h1>
+    <p>Управляйте заявками и получайте персональные предложения</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="auth-wrap auth-wrap--center">
+
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-icon">🔑</div>
+          <h2>Вход</h2>
+          <p>Нет аккаунта? <a href="/register">Зарегистрироваться →</a></p>
+        </div>
+
+        <form method="POST" action="/login" class="auth-form">
+          <input type="hidden" name="next" value="{{ next }}">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.ru" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="password">Пароль</label>
+            <div class="input-password">
+              <input type="password" id="password" name="password" placeholder="Ваш пароль" required autocomplete="current-password">
+              <button type="button" class="toggle-password" data-target="password">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">Войти →</button>
+        </form>
+
+        <div style="text-align:center; margin-top:20px; padding-top:20px; border-top:1px solid var(--border);">
+          <p style="font-size:14px; color:var(--text-light);">Или продолжите без регистрации:</p>
+          <a href="/contacts" style="font-size:14px; color:var(--primary); font-weight:600;">Оставить заявку на тур →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

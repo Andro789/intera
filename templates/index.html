@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Интера — Туристическое агентство | Ростов-на-Дону{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🌍 Ростов-на-Дону · Работаем с 2008 года</div>
+    <h1>Откройте мир<br><span>с «Интера»</span></h1>
+    <p>Подберём идеальный тур в любую точку мира. Горящие предложения, индивидуальные маршруты и профессиональная забота о каждой детали.</p>
+    <div class="hero-btns">
+      <a href="/tours" class="btn btn-primary">Смотреть все туры</a>
+      <a href="/contacts" class="btn btn-outline">Получить консультацию</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">3500+</div>
+        <div class="stat-label">довольных клиентов</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">80+</div>
+        <div class="stat-label">стран мира</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">лет на рынке</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">рекомендуют нас</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR TOURS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Популярные направления</div>
+      <h2>Горящие туры этого сезона</h2>
+      <p>Лучшие предложения с вылетами из Ростова-на-Дону и Краснодара</p>
+    </div>
+    <div class="tours-grid">
+      {% for tour in tours %}
+      <div class="tour-card">
+        <div class="card-image">
+          <div class="img-placeholder bg-{{ tour.image }}">
+            {% if tour.image == 'egypt' %}🏺
+            {% elif tour.image == 'turkey' %}🕌
+            {% elif tour.image == 'maldives' %}🏝️
+            {% elif tour.image == 'europe' %}🗼
+            {% elif tour.image == 'thailand' %}🐘
+            {% elif tour.image == 'switzerland' %}⛷️
+            {% elif tour.image == 'dubai' %}🌆
+            {% else %}🏔️
+            {% endif %}
+          </div>
+          <span class="card-badge">Горящий</span>
+        </div>
+        <div class="card-body">
+          <div class="card-destination">{{ tour.destination }}</div>
+          <div class="card-title">{{ tour.title }}</div>
+          <div class="card-desc">{{ tour.description }}</div>
+          <div class="card-footer">
+            <div class="card-duration">🕐 {{ tour.duration }}</div>
+            <div class="card-price">
+              <div class="price-from">от</div>
+              <span class="price-amount">{{ "{:,}".format(tour.price).replace(",", " ") }}</span>
+              <span class="price-currency">₽</span>
+            </div>
+          </div>
+          <a href="/tour/{{ tour.id }}" class="card-link">Подробнее →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center; margin-top:36px;">
+      <a href="/tours" class="btn btn-primary">Все туры и направления</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Наши преимущества</div>
+      <h2>Почему выбирают «Интеру»</h2>
+      <p>Мы заботимся о каждом путешественнике — от первого звонка до возвращения домой</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✈️</div>
+        <h3>Лучшие цены</h3>
+        <p>Прямые договоры с операторами и авиакомпаниями позволяют предлагать цены без накруток.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Полная безопасность</h3>
+        <p>Работаем только с проверенными партнёрами. Страховка и юридическая защита включены.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Индивидуальный подход</h3>
+        <p>Разработаем маршрут специально для вас — с учётом бюджета, интересов и пожеланий.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📞</div>
+        <h3>Поддержка 24/7</h3>
+        <p>Наш менеджер всегда на связи — во время путешествия мы не оставляем вас одних.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎫</div>
+        <h3>Визовая поддержка</h3>
+        <p>Помогаем оформить визы в любую страну — быстро, с высоким процентом одобрения.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <h3>Опыт 16 лет</h3>
+        <p>С 2008 года отправили тысячи ростовчан в путешествия по всему миру.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Отзывы клиентов</div>
+      <h2>Что говорят наши путешественники</h2>
+      <p>Более 3 500 довольных клиентов доверяют нам свой отдых</p>
+    </div>
+    <div class="reviews-grid">
+      {% for review in reviews %}
+      <div class="review-card">
+        <div class="review-stars">{% for i in range(review.rating) %}★{% endfor %}</div>
+        <p class="review-text">«{{ review.text }}»</p>
+        <div class="review-author">
+          <div class="author-avatar">{{ review.name[0] }}</div>
+          <div>
+            <div class="author-name">{{ review.name }}</div>
+            <div class="author-info">{{ review.city }} · {{ review.tour }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Готовы к незабываемому путешествию?</h2>
+    <p>Позвоните нам или оставьте заявку — мы подберём тур вашей мечты уже сегодня.</p>
+    <div class="hero-btns">
+      <a href="/contacts" class="btn btn-primary">Оставить заявку</a>
+      <a href="tel:+78632123456" class="btn btn-outline">📞 +7 (863) 212-34-56</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

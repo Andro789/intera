@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — Интера{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Главная</a> / Регистрация</div>
+    <h1>Создать аккаунт</h1>
+    <p>Зарегистрируйтесь, чтобы отслеживать заявки и получать персональные предложения</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="auth-wrap">
+
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-icon">✈️</div>
+          <h2>Регистрация</h2>
+          <p>Уже есть аккаунт? <a href="/login">Войти →</a></p>
+        </div>
+
+        <form method="POST" action="/register" class="auth-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Ваше имя *</label>
+              <input type="text" id="name" name="name" placeholder="Иван Иванов" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="your@email.ru" required autocomplete="email">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="password">Пароль *</label>
+              <div class="input-password">
+                <input type="password" id="password" name="password" placeholder="Минимум 6 символов" required autocomplete="new-password">
+                <button type="button" class="toggle-password" data-target="password">👁</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="password2">Повторите пароль *</label>
+              <div class="input-password">
+                <input type="password" id="password2" name="password2" placeholder="Повторите пароль" required autocomplete="new-password">
+                <button type="button" class="toggle-password" data-target="password2">👁</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Создать аккаунт →</button>
+          <p class="auth-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных согласно ФЗ-152</p>
+        </form>
+      </div>
+
+      <div class="auth-benefits">
+        <h3>Преимущества личного кабинета</h3>
+        <ul>
+          <li>📋 История всех ваших заявок</li>
+          <li>🔔 Уведомления об изменении статуса</li>
+          <li>⭐ Персональные предложения и скидки</li>
+          <li>📞 Быстрая связь с менеджером</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

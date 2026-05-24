@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет — Интера{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Главная</a> / Личный кабинет</div>
+    <h1>Личный кабинет</h1>
+    <p>Управляйте профилем и отслеживайте заявки</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="profile-layout">
+
+      <!-- Левая панель -->
+      <aside class="profile-sidebar">
+        <div class="profile-avatar-card">
+          <div class="profile-avatar">{{ user['name'][0].upper() }}</div>
+          <div class="profile-name">{{ user['name'] }}</div>
+          <div class="profile-email">{{ user['email'] }}</div>
+          <div class="profile-since">На сайте с {{ user['created_at'][:10] }}</div>
+        </div>
+        <nav class="profile-nav">
+          <a href="#info" class="profile-nav-link active">👤 Мои данные</a>
+          <a href="#inquiries" class="profile-nav-link">📋 Мои заявки</a>
+          <a href="#security" class="profile-nav-link">🔒 Безопасность</a>
+        </nav>
+        <a href="/logout" class="btn-logout">Выйти из аккаунта</a>
+      </aside>
+
+      <!-- Основной контент -->
+      <div class="profile-content">
+
+        <!-- Личные данные -->
+        <div class="profile-section" id="info">
+          <div class="profile-section-header">
+            <h2>Личные данные</h2>
+            <p>Обновите своё имя и контактный телефон</p>
+          </div>
+          <form method="POST" action="/profile" class="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Имя *</label>
+                <input type="text" id="name" name="name" value="{{ user['name'] }}" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" value="{{ user['phone'] or '' }}" placeholder="+7 (___) ___-__-__">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" value="{{ user['email'] }}" disabled style="background:#f0f4f8; color:var(--text-light); cursor:not-allowed;">
+              <small style="color:var(--text-light); font-size:12px; margin-top:4px; display:block;">Email изменить нельзя</small>
+            </div>
+            <button type="submit" class="btn btn-primary" style="padding:11px 28px;">Сохранить изменения</button>
+          </form>
+        </div>
+
+        <!-- Мои заявки -->
+        <div class="profile-section" id="inquiries">
+          <div class="profile-section-header">
+            <h2>Мои заявки</h2>
+            <p>История обращений в агентство «Интера»</p>
+          </div>
+
+          {% if inquiries %}
+          <div class="inquiries-list">
+            {% for inq in inquiries %}
+            <div class="inquiry-card">
+              <div class="inquiry-header">
+                <div>
+                  <div class="inquiry-direction">{{ inq['direction'] or 'Не указано' }}</div>
+                  <div class="inquiry-date">{{ inq['created_at'][:16].replace('T', ' ') }}</div>
+                </div>
+                <span class="inquiry-status status-{{ inq['status'] }}">
+                  {% if inq['status'] == 'new' %}Новая
+                  {% elif inq['status'] == 'in_progress' %}В работе
+                  {% elif inq['status'] == 'done' %}Завершена
+                  {% else %}{{ inq['status'] }}
+                  {% endif %}
+                </span>
+              </div>
+              {% if inq['message'] %}
+              <div class="inquiry-message">{{ inq['message'] }}</div>
+              {% endif %}
+              <div class="inquiry-contacts">
+                <span>📞 {{ inq['phone'] }}</span>
+                {% if inq['email'] %}<span>✉️ {{ inq['email'] }}</span>{% endif %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3>Заявок пока нет</h3>
+            <p>Оставьте заявку — мы подберём идеальный тур для вас</p>
+            <a href="/contacts" class="btn btn-primary" style="display:inline-block; margin-top:16px;">Оставить заявку</a>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Безопасность -->
+        <div class="profile-section" id="security">
+          <div class="profile-section-header">
+            <h2>Безопасность</h2>
+            <p>Измените пароль для защиты аккаунта</p>
+          </div>
+          <form method="POST" action="/profile/change-password" class="profile-form">
+            <div class="form-group">
+              <label for="old_password">Текущий пароль</label>
+              <div class="input-password">
+                <input type="password" id="old_password" name="old_password" placeholder="Введите текущий пароль" required>
+                <button type="button" class="toggle-password" data-target="old_password">👁</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="new_password">Новый пароль</label>
+                <div class="input-password">
+                  <input type="password" id="new_password" name="new_password" placeholder="Минимум 6 символов" required>
+                  <button type="button" class="toggle-password" data-target="new_password">👁</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="new_password2">Подтверждение</label>
+                <div class="input-password">
+                  <input type="password" id="new_password2" name="new_password2" placeholder="Повторите новый пароль" required>
+                  <button type="button" class="toggle-password" data-target="new_password2">👁</button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="padding:11px 28px;">Изменить пароль</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

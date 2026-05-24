@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Все туры — Интера{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Главная</a> / Туры</div>
+    <h1>Все туры и направления</h1>
+    <p>Выберите мечту — остальное доверьте нам</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="filter-bar">
+      <a href="/tours" class="filter-btn {% if current_category == 'all' %}active{% endif %}">Все туры</a>
+      <a href="/tours?category=beach" class="filter-btn {% if current_category == 'beach' %}active{% endif %}">🏖️ Пляжный отдых</a>
+      <a href="/tours?category=excursion" class="filter-btn {% if current_category == 'excursion' %}active{% endif %}">🗺️ Экскурсионные</a>
+      <a href="/tours?category=mountain" class="filter-btn {% if current_category == 'mountain' %}active{% endif %}">🏔️ Горные курорты</a>
+      <a href="/tours?category=city" class="filter-btn {% if current_category == 'city' %}active{% endif %}">🌆 Города мира</a>
+    </div>
+
+    {% if tours %}
+    <div class="tours-grid">
+      {% for tour in tours %}
+      <div class="tour-card">
+        <div class="card-image">
+          <div class="img-placeholder bg-{{ tour.image }}">
+            {% if tour.image == 'egypt' %}🏺
+            {% elif tour.image == 'turkey' %}🕌
+            {% elif tour.image == 'maldives' %}🏝️
+            {% elif tour.image == 'europe' %}🗼
+            {% elif tour.image == 'thailand' %}🐘
+            {% elif tour.image == 'switzerland' %}⛷️
+            {% elif tour.image == 'dubai' %}🌆
+            {% else %}🏔️
+            {% endif %}
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-destination">{{ tour.destination }}</div>
+          <div class="card-title">{{ tour.title }}</div>
+          <div class="card-desc">{{ tour.description }}</div>
+          <div class="card-footer">
+            <div class="card-duration">🕐 {{ tour.duration }}</div>
+            <div class="card-price">
+              <div class="price-from">от</div>
+              <span class="price-amount">{{ "{:,}".format(tour.price).replace(",", " ") }}</span>
+              <span class="price-currency">₽</span>
+            </div>
+          </div>
+          <a href="/tour/{{ tour.id }}" class="card-link">Подробнее →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center; padding:60px 0; color:var(--text-light);">
+      <div style="font-size:48px; margin-bottom:16px;">🔍</div>
+      <h3 style="font-size:20px; margin-bottom:8px;">По этому фильтру туров пока нет</h3>
+      <p><a href="/tours">Посмотреть все направления →</a></p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Не нашли подходящий тур?</h2>
+    <p>Свяжитесь с нами — разработаем индивидуальный маршрут специально для вас.</p>
+    <a href="/contacts" class="btn btn-primary">Запросить индивидуальный тур</a>
+  </div>
+</section>
+
+{% endblock %}
